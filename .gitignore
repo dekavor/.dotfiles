@@ -9,3 +9,6 @@ development/IA/opencode/plugins/
 Thumbs.db
 desktop.ini
 *.backup.*
+
+# Local skill registry (contains machine-specific project paths)
+development/IA/opencode/skill/.skill-registry
