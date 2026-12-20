@@ -70,8 +70,8 @@ pwsh -File automation\install\windows\install.ps1
 ├── development/
 │   ├── git/lazygit/               # Lazygit config
 │   ├── IA/
-│   │   ├── agents-teams-lite/     # Agent orchestration framework (git submodule)
-│   │   └── opencode/              # opencode AI assistant config
+│   │   ├── .claude/               # Claude Code config (hooks, commands, skills)
+│   │   └── opencode/skill/        # Shared AI agent skills
 │   ├── languages/{java,node,python}/  # Language tooling guides
 │   └── vscode/                    # VSCode settings.json
 ├── docs/                          # Documentation
@@ -103,7 +103,7 @@ What each flag installs:
 |---|---|
 | `--core` | zsh, oh-my-zsh + plugins, oh-my-bash, starship |
 | `--langs` | nvm + Node LTS, pyenv + build deps, sdkman + Java 21 |
-| `--devtools` | lazygit, fzf, atuin, lsd, bat + catppuccin themes, eza, gum, yazi, fastfetch, opencode, Homebrew, engram |
+| `--devtools` | lazygit, fzf, atuin, lsd, bat + catppuccin themes, eza, gum, yazi, fastfetch, Homebrew |
 | `--apps` | Neovim AppImage, stylua, kitty, tmux + TPM, Nerd Fonts (Hack, Cascadia, Fantasque, Martian) |
 
 ### `install.sh` — Link configs
@@ -123,7 +123,6 @@ Symlinks created:
 | `~/.config/kitty` | `core/terminal/kitty/` |
 | `~/.config/ghostty/config` | `core/terminal/ghostty/config` |
 | `~/.config/lazygit` | `development/git/lazygit/` |
-| `~/.config/opencode` | `development/IA/opencode/` |
 | `~/.config/fastfetch` | `utilities/system-info/fastfetch/` |
 | `~/.config/starship.toml` | `core/shell/zsh/starship.toml` |
 | `~/.config/Code/User/settings.json` | `development/vscode/vscode/settings.json` |
@@ -211,11 +210,7 @@ See [`development/git/lazygit/README.md`](development/git/lazygit/README.md)
 
 ### AI Tools
 
-AI-powered development tools and agent orchestration:
-
-- **opencode** — AI coding assistant in the terminal
-- **Agent Teams Lite** — Agent orchestration framework
-- **Engram** — Persistent memory for AI agents
+Claude Code configuration and reusable agent skills.
 
 See [`development/IA/README.md`](development/IA/README.md) for full setup and usage.
 
@@ -279,8 +274,6 @@ nmcli con up "Wired connection 1"
 - `pass` — GPG-based password manager
 - `tmux` — terminal multiplexer
 - `ncdu` — disk usage analyzer
-- `opencode` — AI coding assistant in the terminal
-- `engram` — Persistent memory for AI agents
 
 ---
 

@@ -17,9 +17,6 @@ eval "$(pyenv init --path)"
 export PATH="$HOME/.atuin/bin:$PATH"
 eval "$(atuin init zsh)"
 
-# Opencode
-export PATH="$HOME/.opencode/bin:$PATH"
-
 # Load sdkman
 source "$HOME/.sdkman/bin/sdkman-init.sh"
 

@@ -62,12 +62,43 @@
   "[shellscript]": {
     "editor.defaultFormatter": "mkhl.shfmt"
   },
+  "[sql]": {
+    "editor.defaultFormatter": "dbcode.dbcode"
+  },
   "[typescriptreact]": {
     "editor.defaultFormatter": "vscode.typescript-language-features"
   },
   "[xml]": {
     "editor.defaultFormatter": "redhat.vscode-xml"
   },
+  "chat.disableAIFeatures": true,
+  "dbcode.connections": [
+    {
+      "authMethod": "password",
+      "connectionId": "JJa6C8B2RLd-k2E7bMTlE",
+      "connectionTimeout": 30,
+      "connectionType": "host",
+      "database": "postgres",
+      "driver": "postgres",
+      "host": "127.0.0.1",
+      "idleTimeout": 300,
+      "introspection": {
+        "progressive": false
+      },
+      "maxConnections": 10,
+      "name": "postgresql",
+      "password": "",
+      "pinnedConnectionTimeout": "0",
+      "port": 5432,
+      "postConnectionSqlType": "inline",
+      "readOnly": false,
+      "savePassword": "no",
+      "ssl": false,
+      "username": "mrp4sten"
+    }
+  ],
+  "dbcode.resultLocation": "panel",
+  "docker.extension.enableComposeLanguageServer": false,
   "editor.codeActionsOnSave": {
     "source.fixAll": "always",
     "source.fixAll.pylance": "always",
@@ -79,7 +110,7 @@
   "editor.cursorSmoothCaretAnimation": "on",
   "editor.fontFamily": "'Dank Mono', 'Hack Nerd Font Mono'",
   "editor.fontLigatures": true,
-  "editor.fontSize": 16,
+  "editor.fontSize": 12,
   "editor.fontWeight": "normal",
   "editor.formatOnSave": false,
   "editor.guides.bracketPairs": true,
@@ -98,34 +129,22 @@
   "editor.tabSize": 2,
   "git.autofetch": true,
   "git.openRepositoryInParentFolders": "always",
-  "gitlens.ai.model": "vscode",
-  "gitlens.ai.vscode.model": "copilot:gpt-4.1",
   "gradle.java.home": "~/.sdkman/candidates/java/current",
   "http.systemCertificatesNode": true,
   "java.compile.nullAnalysis.mode": "automatic",
   "java.configuration.runtimes": [
     {
       "name": "JavaSE-1.8",
-      "path": "~/.sdkman/candidates/java/8.0.482-tem"
+      "path": "~/.sdkman/candidates/java/8.0.512.0+8.1-amzn"
     },
     {
-      "name": "JavaSE-17",
-      "path": "~/.sdkman/candidates/java/17.0.18-tem"
-    },
-    {
-      "name": "JavaSE-21",
-      "path": "~/.sdkman/candidates/java/21.0.10-tem"
-    },
-    {
-      "default": true,
       "name": "JavaSE-25",
-      "path": "~/.sdkman/candidates/java/25.0.2-tem"
+      "path": "~/.sdkman/candidates/java/25.0.5.0+8-tem"
     }
   ],
   "java.configuration.updateBuildConfiguration": "interactive",
   "java.debug.settings.onBuildFailureProceed": true,
   "java.import.gradle.home": "~/.sdkman/candidates/gradle/8.11.1",
-  "java.jdt.ls.java.home": "${env:HOME}/.sdkman/candidates/java/current",
   // Testing
   "java.test.config": {
     "vmArgs": [
@@ -153,10 +172,12 @@
   "python.analysis.typeCheckingMode": "basic",
   "python.testing.pytestEnabled": true,
   "python.testing.unittestEnabled": false,
+  "quarkus.tools.alwaysShowWelcomePage": false,
+  "quarkus.tools.debug.terminateProcessOnExit": "Always terminate",
   "redhat.telemetry.enabled": true,
   "security.workspace.trust.enabled": true,
   "security.workspace.trust.untrustedFiles": "newWindow",
-  "sonarlint.automaticAnalysis": false,
+  "sonarlint.automaticAnalysis": true,
   "sonarlint.rules": {
     "secrets:S6702": {
       "level": "off"
@@ -168,15 +189,79 @@
   "terminal.integrated.defaultProfile.linux": "zsh",
   "terminal.integrated.fontFamily": "'Dank Mono', 'Hack Nerd Font Mono'",
   "terminal.integrated.fontSize": 14,
+  "terminal.integrated.gpuAcceleration": "off",
+  "terminal.integrated.mouseWheelScrollSensitivity": 3,
   "terminal.integrated.persistentSessionScrollback": 10000,
   "window.customTitleBarVisibility": "auto",
   "window.menuBarVisibility": "toggle",
   "window.zoomLevel": 1,
   "workbench.activityBar.location": "default",
-  "workbench.colorTheme": "Gruvbox Dark Hard",
   "workbench.editor.showTabs": "multiple",
-  "workbench.iconTheme": "vscode-icons",
+  "workbench.iconTheme": "vira-icons-deepforest",
   "workbench.sideBar.location": "left",
   "workbench.startupEditor": "none",
-  "workbench.tree.indent": 20
+  "workbench.tree.indent": 20,
+  "explorer.confirmDragAndDrop": false,
+  "sonarlint.ideLabsEnabled": true,
+  "workbench.productIconTheme": "viraUIIcons",
+  "workbench.colorTheme": "Vira Deepforest High Contrast",
+  "workbench.colorCustomizations": {
+    "[Vira*]": {
+      "statusBar.debuggingBackground": "#80CBC433",
+      "statusBar.debuggingForeground": "#80CBC4",
+      "toolbar.activeBackground": "#80CBC426",
+      "button.background": "#80CBC4",
+      "button.hoverBackground": "#80CBC4cc",
+      "extensionButton.separator": "#80CBC433",
+      "extensionButton.background": "#80CBC414",
+      "extensionButton.border": "#80CBC414",
+      "extensionButton.foreground": "#80CBC4",
+      "extensionButton.hoverBackground": "#80CBC433",
+      "extensionButton.prominentForeground": "#80CBC4",
+      "extensionButton.prominentBackground": "#80CBC414",
+      "extensionButton.prominentHoverBackground": "#80CBC433",
+      "activityBarBadge.background": "#80CBC4",
+      "activityBar.activeBorder": "#80CBC4",
+      "activityBarTop.activeBorder": "#80CBC4",
+      "list.inactiveSelectionIconForeground": "#80CBC4",
+      "list.activeSelectionForeground": "#80CBC4",
+      "list.inactiveSelectionForeground": "#80CBC4",
+      "list.highlightForeground": "#80CBC4",
+      "sash.hoverBorder": "#80CBC480",
+      "list.activeSelectionIconForeground": "#80CBC4",
+      "scrollbarSlider.activeBackground": "#80CBC480",
+      "editorSuggestWidget.highlightForeground": "#80CBC4",
+      "textLink.foreground": "#80CBC4",
+      "progressBar.background": "#80CBC4",
+      "pickerGroup.foreground": "#80CBC4",
+      "tab.activeBorder": "#80CBC4",
+      "tab.activeBorderTop": "#80CBC400",
+      "tab.unfocusedActiveBorder": "#80CBC4",
+      "tab.unfocusedActiveBorderTop": "#80CBC400",
+      "tab.activeModifiedBorder": "#80CBC400",
+      "notificationLink.foreground": "#80CBC4",
+      "editorWidget.resizeBorder": "#80CBC4",
+      "editorWidget.border": "#80CBC4",
+      "settings.modifiedItemIndicator": "#80CBC4",
+      "panelTitle.activeBorder": "#80CBC4",
+      "breadcrumb.activeSelectionForeground": "#80CBC4",
+      "menu.selectionForeground": "#80CBC4",
+      "menubar.selectionForeground": "#80CBC4",
+      "editor.findMatchBorder": "#80CBC4",
+      "selection.background": "#80CBC440",
+      "statusBarItem.remoteBackground": "#80CBC414",
+      "statusBarItem.remoteHoverBackground": "#80CBC4",
+      "statusBarItem.remoteForeground": "#80CBC4",
+      "notebook.focusedCellBorder": "#80CBC4",
+      "notebook.selectedCellBorder": "#80CBC4",
+      "notebook.inactiveFocusedCellBorder": "#80CBC480",
+      "notebook.inactiveSelectedCellBorder": "#80CBC480",
+      "chat.slashCommandForeground": "#80CBC4",
+      "chat.avatarForeground": "#80CBC4",
+      "activityBarBadge.foreground": "#000000",
+      "button.foreground": "#000000",
+      "statusBarItem.remoteHoverForeground": "#000000"
+    }
+  },
+  "editor.tokenColorCustomizations": {}
 }

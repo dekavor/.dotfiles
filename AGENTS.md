@@ -107,7 +107,7 @@ development environment. Configs are organized by domain rather than by symlink 
 ├── development/       # Language tooling, Git config, VSCode settings
 │   ├── languages/{java,node,python}/
 │   └── vscode/        # VSCode settings.json
-|   └── IA/{opencode}/ # Config for LLMs
+|   └── IA/            # Claude Code config and agent skills
 ├── docs/              # Documentation
 ├── system/            # Boot, desktop, service configs
 ├── utilities/         # fastfetch, file management, security, text processing

@@ -49,7 +49,7 @@ parse_args() {
         echo ""
         echo "  --core       Shell (zsh/bash), oh-my-zsh, oh-my-bash, starship"
         echo "  --langs      Language runtimes: nvm (Node), pyenv (Python), sdkman (Java)"
-        echo "  --devtools   CLI dev tools: lazygit, fzf, atuin, lsd, bat, eza, yazi, gum, opencode, Homebrew, engram"
+        echo "  --devtools   CLI dev tools: lazygit, fzf, atuin, lsd, bat, eza, yazi, gum, Homebrew"
         echo "  --apps       Terminal apps: Neovim AppImage, kitty, ghostty, pass, tmux"
         echo "  --desktop    Hyprland DE: hyprland, waybar, rofi, hyprpaper, hyprlock, hypridle,"
         echo "               grim, slurp, pipewire, xdg-desktop-portal-hyprland, nwg-look,"
@@ -595,37 +595,6 @@ install_devtools() {
     nala_install gnupg pass
   fi
 
-  # ── opencode ──────────────────────────────
-  if is_installed opencode; then
-    log_skip "opencode"
-  else
-    log_step "Installing opencode"
-    curl -fsSL https://opencode.ai/install | bash
-    log_ok "opencode installed"
-    log_warn "Run: opencode auth login — to authenticate"
-  fi
-
-  # opencode npm plugin — ensure nvm is sourced before any npm call
-  export NVM_DIR="${HOME}/.nvm"
-  # shellcheck disable=SC1091
-  # set +u: nvm.sh uses unbound variables internally
-  set +u
-  [[ -s "${NVM_DIR}/nvm.sh" ]] && source "${NVM_DIR}/nvm.sh"
-  set -u
-
-  if is_installed npm; then
-    if npm list -g opencode-anthropic-auth &>/dev/null 2>&1; then
-      log_skip "opencode-anthropic-auth (npm global)"
-    else
-      log_step "Installing opencode-anthropic-auth"
-      npm install -g opencode-anthropic-auth
-      log_ok "opencode-anthropic-auth installed"
-    fi
-  else
-    log_warn "npm not found — skipping opencode-anthropic-auth"
-    log_info "  Install Node.js first: bash bootstrap.sh --langs"
-  fi
-
   # ── Homebrew ──────────────────────────────
   if is_installed brew; then
     log_skip "Homebrew"
@@ -640,19 +609,6 @@ install_devtools() {
 
     log_ok "Homebrew installed"
     log_warn "Add Homebrew to PATH: eval \"\$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)\""
-  fi
-
-  # ── Engram ────────────────────────────────
-  if is_installed engram; then
-    log_skip "Engram"
-  else
-    if is_installed brew; then
-      log_step "Installing Engram via Homebrew"
-      brew install gentleman-programming/tap/engram
-      log_ok "Engram installed"
-    else
-      log_warn "Homebrew not found — skipping Engram (install Homebrew first)"
-    fi
   fi
 }
 

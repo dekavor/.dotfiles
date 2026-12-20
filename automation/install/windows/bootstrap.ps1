@@ -15,7 +15,7 @@
     Language runtimes: nvm-windows (Node), pyenv-win (Python), temurin-lts (Java)
 
 .PARAMETER Devtools
-    CLI dev tools: lazygit, fzf, atuin, lsd, bat, eza, yazi, fastfetch, win32yank, engram
+    CLI dev tools: lazygit, fzf, atuin, lsd, bat, eza, yazi, fastfetch, win32yank
 
 .PARAMETER Apps
     Terminal apps: Neovim, Nerd Fonts (Hack, CascadiaCode, FantasqueSansMono, JetBrainsMono)
@@ -138,18 +138,6 @@ if ($Devtools) {
     Install-ScoopPackage -Package "fastfetch"
     Install-ScoopPackage -Package "win32yank"   # nvim clipboard on Windows
     Install-ScoopPackage -Package "zoxide"      # smarter cd, replaces z
-
-    # engram — persistent AI memory binary
-    if (-not (Test-CommandExists engram)) {
-        Write-Step "Installing engram..."
-        $engramDest = "$env:USERPROFILE\.local\bin\engram.exe"
-        $null = New-Item -ItemType Directory -Path (Split-Path $engramDest -Parent) -Force
-        $engramUrl = "https://github.com/mudler/engram/releases/latest/download/engram-windows-amd64.exe"
-        Invoke-WebRequest -Uri $engramUrl -OutFile $engramDest -UseBasicParsing
-        Write-Ok "engram"
-    } else {
-        Write-Skip "engram"
-    }
 
     Write-Ok "Dev tools done"
 }

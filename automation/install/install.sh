@@ -156,11 +156,6 @@ main() {
   symlink "${DOTFILES_DIR}/development/vscode/vscode/settings.json" \
     "${CONFIG_DIR}/Code/User/settings.json"
 
-  # ── Development: AI — opencode ────────────
-  log_section "Development — opencode"
-  symlink "${DOTFILES_DIR}/development/IA/opencode" \
-    "${CONFIG_DIR}/opencode"
-
   # ── Utilities: fastfetch ──────────────────
   log_section "Utilities — fastfetch"
   symlink "${DOTFILES_DIR}/utilities/system-info/fastfetch" \

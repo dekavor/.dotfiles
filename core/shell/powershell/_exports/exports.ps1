@@ -47,10 +47,6 @@ if (Get-Command starship -ErrorAction SilentlyContinue) {
     Invoke-Expression (& starship init powershell | Out-String)
 }
 
-# ── opencode ──────────────────────────────────────────────────────────────────
-$opencodeBin = "$env:USERPROFILE\.opencode\bin"
-if (Test-Path $opencodeBin) { $env:PATH = "$opencodeBin;$env:PATH" }
-
 # ── kubectl (optional) ────────────────────────────────────────────────────────
 $kubeConfig = "$env:USERPROFILE\.kube\config"
 if (Test-Path $kubeConfig) { $env:KUBECONFIG = $kubeConfig }

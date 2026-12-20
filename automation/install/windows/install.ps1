@@ -111,19 +111,6 @@ New-RepoSymbolicLink `
     -Target "$APPDATA\Code\User\settings.json"
 
 # ─────────────────────────────────────────────────────────────────────────────
-#  Development — opencode  (%APPDATA%\opencode)
-# ─────────────────────────────────────────────────────────────────────────────
-
-Write-Section "Development — opencode"
-if (Test-Path "$DOTFILES\development\IA\opencode") {
-    New-RepoSymbolicLink `
-        -Source "$DOTFILES\development\IA\opencode" `
-        -Target "$APPDATA\opencode"
-} else {
-    Write-Skip "opencode (config not present in repo)"
-}
-
-# ─────────────────────────────────────────────────────────────────────────────
 #  Utilities — fastfetch  (%USERPROFILE%\.config\fastfetch)
 # ─────────────────────────────────────────────────────────────────────────────
 
